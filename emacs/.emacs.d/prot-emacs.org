@@ -10329,11 +10329,11 @@ most potent I have ever used ([[#h:33151014-3621-4be6-9185-aacc34ee2d2c][Overvie
   (setq mail-user-agent 'message-user-agent
         message-mail-user-agent t) ; use `mail-user-agent'
   (setq mail-header-separator "--message body below--")
-  (setq message-elide-ellipsis "\n> [... %l lines elided]\n")
   (setq compose-mail-user-agent-warnings nil)
   (setq message-signature "Protesilaos\nhttps://protesilaos.com\n"
         mail-signature message-signature)
   (setq message-citation-line-function #'message-insert-formatted-citation-line)
+  (setq message-elide-ellipsis "\n> [... %l lines elided]\n")
   (setq message-citation-line-format (concat "> From: %f\n"
                                              "> Date: %a, %e %b %Y %T %z\n"
                                              ">")
