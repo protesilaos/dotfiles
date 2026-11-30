@@ -229,24 +229,21 @@ that and instead tries to complete against dictionary entries."
   (prot-emacs-install notmuch-indicator)
   (with-eval-after-load 'notmuch
     (setq notmuch-indicator-args
-          `(( :terms "tag:unread and (tag:inbox or tag:archiveinbox)"
-              ;; :label "[U] "
+          '(( :terms "tag:unread and (tag:inbox or tag:archiveinbox)"
+              :label "[U] "
               ;; :label "💬 "
-              :label ,(prot-icons-get-icon 'text-mode)
               :label-face prot-modeline-indicator-cyan
-              :counter-face bold)
+              :counter-face prot-modeline-indicator-cyan)
             ( :terms "tag:unread and tag:package"
-              ;; :label "[P] "
+              :label "[P] "
               ;; :label "🛠️ "
-              :label ,(prot-icons-get-icon 'prog-mode)
               :label-face prot-modeline-indicator-magenta
-              :counter-face bold)
+              :counter-face prot-modeline-indicator-magenta)
             ( :terms "tag:unread and tag:coach"
-              ;; :label "[C] "
+              :label "[C] "
               ;; :label "🏆 "
-              :label ,(prot-icons-get-icon 'conf-mode)
               :label-face prot-modeline-indicator-red
-              :counter-face bold))
+              :counter-face prot-modeline-indicator-red))
 
           notmuch-indicator-refresh-count (* 60 3)
           notmuch-indicator-hide-empty-counters t
