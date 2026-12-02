@@ -286,20 +286,20 @@
             `(("s" "Select file and heading to add to" entry
                (function prot-org-select-heading-in-file)
                ,(concat "* TODO %^{Title}%?\n" without-time)
-               :empty-lines-after 1)
+               :empty-lines 1)
               ("t" "Task to do" entry
                (file+headline ,file "All tasks")
                ,(concat "* TODO %^{Title} %^g\n" without-time)
-               :empty-lines-after 1)
+               :empty-lines 1)
               ("w" "Wishlist" entry
                (file+olp file "All tasks" "Wishlist")
                ,(concat "* %^{Title} %^g\n" without-time)
-               :empty-lines-after 1)
+               :empty-lines 1)
               ("·" "") ; HACK to get a divider
               ("a" "Appointment" entry
                (file+headline ,file "Appointments")
                ,(concat "* TODO %^{Title}\n" with-time)
-               :empty-lines-after 1)
+               :empty-lines 1)
               ("c" "Coaching appointment" entry
                (file+olp ,file "Meetings" "Coaching")
                ,(concat "* TODO %^{Person and description}\n" with-time)
@@ -308,11 +308,11 @@
               ("p" "Prot Asks" entry
                (file+headline ,file "Prot Asks")
                ,(concat "* TODO %^{Title}\n" with-time)
-               :empty-lines-after 1)
+               :empty-lines 1)
               ("v" "Video call" entry
                (file+headline ,file "Video calls")
                ,(concat "* TODO %^{Title}\n" with-time)
-               :empty-lines-after 1))))))
+               :empty-lines 1))))))
 
 ;;;; agenda
 (prot-emacs-configure
