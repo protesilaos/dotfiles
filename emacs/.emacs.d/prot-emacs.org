@@ -7012,6 +7012,8 @@ screen real estate ([[#h:080aa291-95b4-4d54-8783-d156b13190e9][The =prot-emacs-e
   (prot-emacs-install beframe)
   (require 'beframe)
 
+  (setq beframe-global-buffers '("\\*scratch\\*" "\\*Messages\\*" "\\*Backtrace\\*" rcirc-mode))
+
   (setq beframe-functions-in-frames '(project-prompt-project-dir))
 
   (prot-emacs-keybind global-map
