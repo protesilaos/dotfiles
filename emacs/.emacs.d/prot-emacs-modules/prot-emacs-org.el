@@ -292,7 +292,7 @@
                ,(concat "* TODO %^{Title} %^g\n" without-time)
                :empty-lines 1)
               ("w" "Wishlist" entry
-               (file+olp file "All tasks" "Wishlist")
+               (file+olp ,file "All tasks" "Wishlist")
                ,(concat "* %^{Title} %^g\n" without-time)
                :empty-lines 1)
               ("·" "") ; HACK to get a divider
