@@ -69,6 +69,7 @@ Use the generic completions buffer if any other value is set."
 (setq make-backup-files nil)
 (setq backup-inhibited nil) ; Not sure if needed, given `make-backup-files'
 (setq create-lockfiles nil)
+(setq auto-save-default nil)
 
 ;; Make native compilation silent.
 (when (native-comp-available-p)

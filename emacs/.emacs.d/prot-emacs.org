@@ -786,6 +786,7 @@ either under version control or backed up to a flash drive.
 (setq make-backup-files nil)
 (setq backup-inhibited nil) ; Not sure if needed, given `make-backup-files'
 (setq create-lockfiles nil)
+(setq auto-save-default nil)
 #+end_src
 
 ** The =init.el= tweaks to make native compilation silent
