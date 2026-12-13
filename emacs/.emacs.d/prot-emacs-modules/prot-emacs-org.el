@@ -292,7 +292,7 @@
                ,(concat "* TODO %^{Title} %^g\n" without-time)
                :empty-lines 1)
               ("w" "Wishlist" entry
-               (file+olp ,file "All tasks" "Wishlist")
+               (file+headline ,file "Wishlist")
                ,(concat "* %^{Title} %^g\n" without-time)
                :empty-lines 1)
               ("·" "") ; HACK to get a divider
@@ -306,11 +306,11 @@
                :prepend t
                :empty-lines 1)
               ("p" "Prot Asks" entry
-               (file+headline ,file "Prot Asks")
+               (file+olp ,file "Meetings" "Prot Asks")
                ,(concat "* TODO %^{Title}\n" with-time)
                :empty-lines 1)
               ("v" "Video call" entry
-               (file+headline ,file "Video calls")
+               (file+olp ,file "Meetings" "Video calls")
                ,(concat "* TODO %^{Title}\n" with-time)
                :empty-lines 1))))))
 
