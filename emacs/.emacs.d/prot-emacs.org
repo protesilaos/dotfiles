@@ -7377,9 +7377,21 @@ section of this file).
   (setq diff-advance-after-apply-hunk t)
   (setq diff-update-on-the-fly t)
   ;; The following are from Emacs 27.1
-  (setq diff-refine nil) ; I do it on demand, with my `agitate' package (more below)
+  (setq diff-refine nil)
   (setq diff-font-lock-prettify t) ; I think nil is better for patches, but let me try this for a while
-  (setq diff-font-lock-syntax nil))
+  (setq diff-font-lock-syntax nil)
+
+  (add-hook 'diff-mode-hook #'outline-minor-mode)
+  
+  (prot-emacs-keybind diff-read-only-map
+    "M-k" nil ; was `diff-hunk-kill'
+    "s" #'diff-split-hunk
+    "k" #'diff-hunk-kill
+    "K" #'diff-delete-other-hunks
+    "a" #'diff-apply-hunk
+    "r" #'diff-refine-hunk
+    "RET" #'diff-goto-source
+    "M-RET" #'diff-goto-old-source))
 #+end_src
 
 *** The =prot-emacs-git.el= section about ~diff-hl~
