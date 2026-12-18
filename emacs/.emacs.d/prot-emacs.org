@@ -9889,16 +9889,25 @@ facilities to rename files, regardless of file type.
 :CUSTOM_ID: h:313c94ab-2bb9-4a60-b52b-d3c172356a09
 :END:
 
-This is another package I have developed. It extends ~denote~ with a
-cache ([[#h:e86a66dc-7ef9-4f09-ad7e-946de2034e8d][The =prot-emacs-langs.el= settings for ~denote~ (notes and file-naming)]]).
-This speeds up all sorts of operations and makes it possible to
-integrate Denote with other software, such as to display a graph of
-connections between notes.
+An optional, in-memory cache that can speed up all sorts of Denote
+operations, such as for retrieving backlinks and finding the path to a
+given Denote identifier ([[#h:e86a66dc-7ef9-4f09-ad7e-946de2034e8d][The =prot-emacs-langs.el= settings for ~denote~ (notes and file-naming)]]).
 
-I am still developing the package. It looks really promising. I also
-have some surprise in the works, which I think lots of users will like.
+Enable ~denote-data-mode~ and the rest will happen in the background.
+Re-enable the mode if you ever need to rebuild the cache.
 
-+ Package name (GNU ELPA): ~denote-data~ (⚠️ Coming soon!)
+If you are happy with your current use of Denote, you do not need
+~denote-data~.
+
+This package can open up new possibilities for package developers. Its
+data can be used to display a graph or other visuals, to perform
+~completion-at-point-functions~, and more.
+
+~denote-data~ implements what is described in the manual of Denote
+about abstractions that can extend how Denote retrieves relevant data:
+<https://protesilaos.com/emacs/denote#h:175b3b5f-4490-4cb0-81d7-26652cf08e79>.
+
++ Package name (GNU ELPA): ~denote-data~
 + Git repository: <https://github.com/protesilaos/denote-data>
 + Backronym: DENOTE ... Data Assiduously Transferred Asynchronously.
 
