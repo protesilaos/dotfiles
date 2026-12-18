@@ -141,6 +141,7 @@ Use the generic completions buffer if any other value is set."
     consult-denote
     cursory
     denote
+    denote-data
     denote-journal
     denote-markdown
     denote-merge

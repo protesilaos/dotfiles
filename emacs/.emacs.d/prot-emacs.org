@@ -1053,6 +1053,7 @@ attacks, which are really common these days.
     consult-denote
     cursory
     denote
+    denote-data
     denote-journal
     denote-markdown
     denote-merge
