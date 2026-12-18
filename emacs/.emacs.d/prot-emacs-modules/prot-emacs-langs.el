@@ -287,6 +287,9 @@
 
   (denote-data-mode 1))
 
+(prot-emacs-configure
+ (prot-emacs-install-vc denote-graph "https://github.com/aajakh/denote-graph.git"))
+
 ;;;; Integrate Consult with Denote
 
 (when prot-emacs-completion-extras

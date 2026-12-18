@@ -9919,6 +9919,25 @@ about abstractions that can extend how Denote retrieves relevant data:
   (denote-data-mode 1))
 #+end_src
 
+**** The =prot-emacs-langs.el= extension for a Denote and more (~denote-graph~)
+:PROPERTIES:
+:CUSTOM_ID: h:47f7f3dc-ad58-4b94-b31f-e13cca85c030
+:END:
+
+The ~denote-graph~ package by AAjakh implements a much-requested set
+of features for Denote. Chief among them is a fully interactive graph
+which displays connections between files. This is done with the
+command ~denote-graph-open~, which opens a new browser tab.
+Connections between files can also be explored with the commands
+~denote-graph-tree-browse~ and ~denote-graph-tree-view~. The reformer
+relies on the minibuffer, while the latter puts is contents in a
+standalone buffer.
+
+#+begin_src emacs-lisp :tangle "prot-emacs-modules/prot-emacs-langs.el"
+(prot-emacs-configure
+ (prot-emacs-install-vc denote-graph "https://github.com/aajakh/denote-graph.git"))
+#+end_src
+
 **** The =prot-emacs-langs.el= integration between Consult and Denote (~consult-denote~)
 :PROPERTIES:
 :CUSTOM_ID: h:ee82e629-fb05-4c75-9175-48a760a25691
