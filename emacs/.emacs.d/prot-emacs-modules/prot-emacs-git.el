@@ -35,16 +35,17 @@
   (setq diff-font-lock-syntax nil)
 
   (add-hook 'diff-mode-hook #'outline-minor-mode)
-  
-  (prot-emacs-keybind diff-read-only-map
-    "M-k" nil ; was `diff-hunk-kill'
-    "s" #'diff-split-hunk
-    "k" #'diff-hunk-kill
-    "K" #'diff-delete-other-hunks
-    "a" #'diff-apply-hunk
-    "r" #'diff-refine-hunk
-    "RET" #'diff-goto-source
-    "M-RET" #'diff-goto-old-source))
+
+  (with-eval-after-load 'diff-mode
+    (prot-emacs-keybind diff-read-only-map
+      "M-k" nil ; was `diff-hunk-kill'
+      "s" #'diff-split-hunk
+      "k" #'diff-hunk-kill
+      "K" #'diff-delete-other-hunks
+      "a" #'diff-apply-hunk
+      "r" #'diff-refine-hunk
+      "RET" #'diff-goto-source
+      "M-RET" #'diff-goto-old-source)))
 
 ;;;; `diff-hl'
 (prot-emacs-configure
