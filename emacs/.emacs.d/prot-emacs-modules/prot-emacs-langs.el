@@ -283,7 +283,7 @@
 
 ;;; Cache for Denote (`denote-data')
 (prot-emacs-configure
-  (prot-emacs-install-vc denote-data "https://github.com/protesilaos/denote-data.git")
+  (prot-emacs-install denote-data)
 
   (denote-data-mode 1))
 
