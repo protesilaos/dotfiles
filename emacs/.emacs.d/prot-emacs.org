@@ -9953,7 +9953,7 @@ By the way, I have explained the ~completion-at-point-functions~ here:
 
 Sources:
 
-+ Package name (GNU ELPA): `denote-completion` (⚠️ Coming soon!!!)
++ Package name (GNU ELPA): ~denote-completion~ (⚠️ Coming soon!!!)
 + Git repository: <https://github.com/protesilaos/denote-completion>
 + Backronym: DENOTE ... Completion Only Makes Pertinent Links
   Everywhere That Individuals Organise Notes.
