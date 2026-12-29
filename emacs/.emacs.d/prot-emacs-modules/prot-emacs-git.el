@@ -223,10 +223,9 @@
               (340. . ,magenta-cooler)
               (360. . ,fg-dim)))))
 
-  (when (memq prot-emacs-load-theme-family '(modus ef standard))
-    (with-eval-after-load 'vc-annotate
-      (prot/modus-vc-annotate)
-      (add-hook 'modus-themes-after-load-theme-hook #'prot/modus-vc-annotate))))
+  (with-eval-after-load 'vc-annotate
+    (prot/modus-vc-annotate)
+    (add-hook 'modus-themes-after-load-theme-hook #'prot/modus-vc-annotate)))
 
 ;;; Interactive and powerful git front-end (Magit)
 (prot-emacs-configure

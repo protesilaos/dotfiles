@@ -4,12 +4,45 @@
 ;; These all reference my packages: `modus-themes', `ef-themes',
 ;; `doric-themes', `standard-themes'.
 (when prot-emacs-load-theme-family
+  (prot-emacs-keybind global-map
+    "<f5>" #'modus-themes-rotate
+    "C-<f5>" #'modus-themes-select
+    "M-<f5>" #'modus-themes-load-random)
+
+  (setq modus-themes-mixed-fonts t
+        modus-themes-variable-pitch-ui t
+        modus-themes-italic-constructs t
+        modus-themes-bold-constructs t
+        modus-themes-completions '((t . (bold)))
+        modus-themes-prompts '(bold)
+        modus-themes-headings ; read the manual's entry of the doc string
+        '((0 . (variable-pitch light 1.9))
+          (1 . (variable-pitch light 1.8))
+          (2 . (variable-pitch regular 1.7))
+          (3 . (variable-pitch regular 1.6))
+          (4 . (variable-pitch regular 1.5))
+          (5 . (variable-pitch 1.4)) ; absence of weight means `bold'
+          (6 . (variable-pitch 1.3))
+          (7 . (variable-pitch 1.2))
+          (agenda-date . (semilight 1.5))
+          (agenda-structure . (variable-pitch light 1.9))
+          (t . (variable-pitch 1.1))))
+
+  (setq modus-themes-common-palette-overrides nil)
+
   (require
    (pcase prot-emacs-load-theme-family
      ('modus 'prot-emacs-modus-themes)
      ('ef 'prot-emacs-ef-themes)
      ('doric 'prot-emacs-doric-themes)
-     ('standard 'prot-emacs-standard-themes))))
+     ('standard 'prot-emacs-standard-themes)))
+
+  ;; I always load a theme at random.  I am using all of them and make
+  ;; refinements when needed.
+  (modus-themes-load-random
+   (if (prot-emacs-gnome-prefers-dark-p)
+       'dark
+     'light)))
 
 ;;;; Pulsar
 ;; Read the pulsar manual: <https://protesilaos.com/emacs/pulsar>.

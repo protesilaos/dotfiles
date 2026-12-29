@@ -1626,7 +1626,9 @@ of Emacs.
 
 We start by loading one of my themes ([[#h:5612b5b8-45a5-4a79-a25b-6fa3d9146c39][The init.el option to load a theme family]]).
 These are actually defined in modules of their own, though this is the
-only place where they are used.
+only place where they are used. Since all my themes are built on top
+of Modus, I keep their shared settings here and only include their
+particular features within each theme module.
 
 #+begin_src emacs-lisp :tangle "prot-emacs-modules/prot-emacs-theme.el" :mkdirp yes
 ;;; Theme setup and related
@@ -1635,12 +1637,45 @@ only place where they are used.
 ;; These all reference my packages: `modus-themes', `ef-themes',
 ;; `doric-themes', `standard-themes'.
 (when prot-emacs-load-theme-family
+  (prot-emacs-keybind global-map
+    "<f5>" #'modus-themes-rotate
+    "C-<f5>" #'modus-themes-select
+    "M-<f5>" #'modus-themes-load-random)
+
+  (setq modus-themes-mixed-fonts t
+        modus-themes-variable-pitch-ui t
+        modus-themes-italic-constructs t
+        modus-themes-bold-constructs t
+        modus-themes-completions '((t . (bold)))
+        modus-themes-prompts '(bold)
+        modus-themes-headings ; read the manual's entry of the doc string
+        '((0 . (variable-pitch light 1.9))
+          (1 . (variable-pitch light 1.8))
+          (2 . (variable-pitch regular 1.7))
+          (3 . (variable-pitch regular 1.6))
+          (4 . (variable-pitch regular 1.5))
+          (5 . (variable-pitch 1.4)) ; absence of weight means `bold'
+          (6 . (variable-pitch 1.3))
+          (7 . (variable-pitch 1.2))
+          (agenda-date . (semilight 1.5))
+          (agenda-structure . (variable-pitch light 1.9))
+          (t . (variable-pitch 1.1))))
+
+  (setq modus-themes-common-palette-overrides nil)
+
   (require
    (pcase prot-emacs-load-theme-family
      ('modus 'prot-emacs-modus-themes)
      ('ef 'prot-emacs-ef-themes)
      ('doric 'prot-emacs-doric-themes)
-     ('standard 'prot-emacs-standard-themes))))
+     ('standard 'prot-emacs-standard-themes)))
+
+  ;; I always load a theme at random.  I am using all of them and make
+  ;; refinements when needed.
+  (modus-themes-load-random
+   (if (prot-emacs-gnome-prefers-dark-p)
+       'dark
+     'light)))
 #+end_src
 
 **** The =prot-emacs-modus-themes.el= module
@@ -1693,11 +1728,23 @@ Note that the ~prot-emacs-comment~ is there for my testing purposes
 
 #+begin_src emacs-lisp :tangle "prot-emacs-modules/prot-emacs-modus-themes.el"
 ;;; The Modus themes
+;; Remember to check the `prot-emacs-theme.el' which defines all the
+;; common parts of my theme setup.  All my theme packages are built on
+;; top of Modus.
 
 ;; The themes are highly customisable.  Read the manual:
 ;; <https://protesilaos.com/emacs/modus-themes>.
 (prot-emacs-configure
-  (prot-emacs-install modus-themes)
+  (prot-emacs-install modus-themes))
+
+;; NOTE: For testing purposes
+(prot-emacs-comment
+  (:eval nil)
+
+  (add-to-list 'load-path "~/Git/Projects/modus-themes/")
+
+  (require 'modus-themes)
+
   ;; Starting with version 5.0.0 of the `modus-themes', other packages
   ;; can be built on top to provide their own "Modus" derivatives.
   ;; For example, this is what I do with my `ef-themes' and
@@ -1718,48 +1765,7 @@ Note that the ~prot-emacs-comment~ is there for my testing purposes
   ;; If you only care about the Modus themes, then (i) you do not need
   ;; to enable the `modus-themes-include-derivatives-mode' and (ii) do
   ;; not install and activate those other theme packages.
-  (modus-themes-include-derivatives-mode 1)
-
-  (prot-emacs-keybind global-map
-    "<f5>" #'modus-themes-rotate
-    "C-<f5>" #'modus-themes-select
-    "M-<f5>" #'modus-themes-load-random)
-
-  (setq modus-themes-mixed-fonts t
-        modus-themes-variable-pitch-ui t
-        modus-themes-italic-constructs t
-        modus-themes-bold-constructs t
-        modus-themes-completions '((t . (bold)))
-        modus-themes-prompts '(bold)
-        modus-themes-headings
-        '((agenda-structure . (variable-pitch light 2.2))
-          (agenda-date . (variable-pitch regular 1.3))
-          (t . (regular 1.15))))
-
-  (setq modus-themes-common-palette-overrides nil)
-
-  (if (prot-emacs-gnome-prefers-dark-p)
-      (modus-themes-load-random 'dark)
-    (modus-themes-load-random 'light)))
-
-;; NOTE: For testing purposes
-(prot-emacs-comment
-  (:eval nil)
-
-  (add-to-list 'load-path "~/Git/Projects/modus-themes/")
-
-  (require 'modus-themes)
-
-  (modus-themes-include-derivatives-mode 1)
-
-  (prot-emacs-keybind global-map
-    "<f5>" #'modus-themes-rotate
-    "C-<f5>" #'modus-themes-select
-    "M-<f5>" #'modus-themes-load-random)
-
-  (if (prot-emacs-gnome-prefers-dark-p)
-      (modus-themes-load-random 'dark)
-    (modus-themes-load-random 'light)))
+  (modus-themes-include-derivatives-mode 1))
 
 (provide 'prot-emacs-modus-themes)
 #+end_src
@@ -1801,38 +1807,13 @@ Note that the ~prot-emacs-comment~ is there for my testing purposes
 
 #+begin_src emacs-lisp :tangle "prot-emacs-modules/prot-emacs-ef-themes.el"
 ;;; The Ef (εὖ) themes
+;; Remember to check the `prot-emacs-theme.el' which defines all the
+;; common parts of my theme setup.  All my theme packages are built on
+;; top of Modus.
 
 (prot-emacs-configure
   (prot-emacs-install ef-themes)
-
-  (ef-themes-take-over-modus-themes-mode 1)
-
-  (prot-emacs-keybind global-map
-    "<f5>" #'modus-themes-rotate
-    "C-<f5>" #'modus-themes-select
-    "M-<f5>" #'modus-themes-load-random)
-
-  (setq modus-themes-variable-pitch-ui t
-        modus-themes-mixed-fonts t
-        modus-themes-bold-constructs t
-        modus-themes-italic-constructs t
-        modus-themes-to-rotate nil ; defaults to the return value of `modus-themes-get-themes'
-        modus-themes-headings ; read the manual's entry of the doc string
-        '((0 . (variable-pitch light 1.9))
-          (1 . (variable-pitch light 1.8))
-          (2 . (variable-pitch regular 1.7))
-          (3 . (variable-pitch regular 1.6))
-          (4 . (variable-pitch regular 1.5))
-          (5 . (variable-pitch 1.4)) ; absence of weight means `bold'
-          (6 . (variable-pitch 1.3))
-          (7 . (variable-pitch 1.2))
-          (agenda-date . (semilight 1.5))
-          (agenda-structure . (variable-pitch light 1.9))
-          (t . (variable-pitch 1.1))))
-
-  (if (prot-emacs-gnome-prefers-dark-p)
-      (modus-themes-load-random 'dark)
-    (modus-themes-load-random 'light)))
+  (ef-themes-take-over-modus-themes-mode 1))
 
 (prot-emacs-comment
   (:eval nil)
@@ -1843,16 +1824,7 @@ Note that the ~prot-emacs-comment~ is there for my testing purposes
   (require 'modus-themes)
   (require 'ef-themes)
 
-  (ef-themes-take-over-modus-themes-mode 1)
-
-  (prot-emacs-keybind global-map
-    "<f5>" #'modus-themes-rotate
-    "C-<f5>" #'modus-themes-select
-    "M-<f5>" #'modus-themes-load-random)
-
-  (if (prot-emacs-gnome-prefers-dark-p)
-      (modus-themes-load-random 'dark)
-    (modus-themes-load-random 'light)))
+  (ef-themes-take-over-modus-themes-mode 1))
 
   (provide 'prot-emacs-ef-themes)
 #+end_src
@@ -1867,51 +1839,40 @@ This is one of the components of the =prot-emacs-theme.el= module
 It sets up one of the theme-related packages available for my setup.
 
 The ~doric-themes~ are my most minimalist themes. They use few colours
-and will appear mostly monochromatic in many contexts. Styles involve
-the careful use of typography, such as italics and bold italics.
+and will appear mostly monochromatic in many contexts. Doric is also
+built on top of my ~modus-themes~ ([[#h:36af519a-67e1-42b6-a38a-2052638108f9][The =prot-emacs-modus-themes.el= module]]).
 
 If you want maximalist themes in terms of colour, check my ~ef-themes~
 package ([[#h:2b2a27a1-6d2e-4b59-bf60-94682e173f2f][The =prot-emacs-ef-themes.el= module]]). For something
 in-between, which I would consider the best "default theme" for a text
-editor, opt for my ~modus-themes~ ([[#h:36af519a-67e1-42b6-a38a-2052638108f9][The =prot-emacs-modus-themes.el= module]]).
+editor, opt for my ~modus-themes~.
 
 + Package name (GNU ELPA): ~doric-themes~
 + Sample pictures: <https://protesilaos.com/emacs/doric-themes-pictures>
 + Git repository: <https://github.com/protesilaos/doric-themes>
 + Backronym: Doric Only Really Intensifies Conservatively ... themes.
 
-
 #+begin_src emacs-lisp :tangle "prot-emacs-modules/prot-emacs-doric-themes.el"
 ;;; The Doric themes
+;; Remember to check the `prot-emacs-theme.el' which defines all the
+;; common parts of my theme setup.  All my theme packages are built on
+;; top of Modus.
 
 (prot-emacs-configure
   (prot-emacs-install doric-themes)
-
-  (prot-emacs-keybind global-map
-    "<f5>" #'doric-themes-rotate
-    "C-<f5>" #'doric-themes-select)
-
-  (doric-themes-load-random
-   (if (prot-emacs-gnome-prefers-dark-p)
-       'dark
-     'light)))
+  (doric-themes-take-over-modus-themes-mode 1))
 
 ;; For testing purposes
 (prot-emacs-comment
   (:eval nil)
 
+  (add-to-list 'load-path "~/Git/Projects/modus-themes/")
   (add-to-list 'load-path "~/Git/Projects/doric-themes/")
 
+  (require 'modus-themes)
   (require 'doric-themes)
 
-  (prot-emacs-keybind global-map
-    "<f5>" #'doric-themes-rotate
-    "C-<f5>" #'doric-themes-select)
-
-  (doric-themes-load-random
-   (if (prot-emacs-gnome-prefers-dark-p)
-       'dark
-     'light)))
+  (doric-themes-take-over-modus-themes-mode 1))
 
 (provide 'prot-emacs-doric-themes)
 #+end_src
@@ -1957,41 +1918,13 @@ to blend Standard and Modus into one collection).
 
 #+begin_src emacs-lisp :tangle "prot-emacs-modules/prot-emacs-standard-themes.el"
 ;;; The Standard themes
+;; Remember to check the `prot-emacs-theme.el' which defines all the
+;; common parts of my theme setup.  All my theme packages are built on
+;; top of Modus.
 
 (prot-emacs-configure
   (prot-emacs-install standard-themes)
-
-  (standard-themes-take-over-modus-themes-mode 1)
-
-  (prot-emacs-keybind global-map
-    "<f5>" #'modus-themes-rotate
-    "C-<f5>" #'modus-themes-select
-    "M-<f5>" #'modus-themes-load-random)
-
-  (setq modus-themes-variable-pitch-ui t
-        modus-themes-mixed-fonts t
-        modus-themes-to-rotate nil ; defaults to the return value of `modus-themes-get-themes'
-        modus-themes-headings ; read the manual's entry of the doc string
-        '((0 . (variable-pitch light 1.9))
-          (1 . (variable-pitch light 1.8))
-          (2 . (variable-pitch regular 1.7))
-          (3 . (variable-pitch regular 1.6))
-          (4 . (variable-pitch regular 1.5))
-          (5 . (variable-pitch 1.4)) ; absence of weight means `bold'
-          (6 . (variable-pitch 1.3))
-          (7 . (variable-pitch 1.2))
-          (agenda-date . (semilight 1.5))
-          (agenda-structure . (variable-pitch light 1.9))
-          (t . (variable-pitch 1.1))))
-
-  ;; The `standard-themes' provide lots of themes.  I want to pick one at
-  ;; random when I start Emacs: the `modus-themes-load-random' does just
-  ;; that (it can be called interactively as well).  I just check with
-  ;; my desktop environment to determine if the choice should be about
-  ;; a light or a dark theme.  Those functions are in my init.el.
-  (if (prot-emacs-gnome-prefers-dark-p)
-      (modus-themes-load-random 'dark)
-    (modus-themes-load-random 'light)))
+  (standard-themes-take-over-modus-themes-mode 1))
 
 ;; For testing purposes...
 (prot-emacs-comment
@@ -2003,16 +1936,7 @@ to blend Standard and Modus into one collection).
   (require 'modus-themes)
   (require 'standard-themes)
 
-  (standard-themes-take-over-modus-themes-mode 1)
-
-  (prot-emacs-keybind global-map
-    "<f5>" #'modus-themes-rotate
-    "C-<f5>" #'modus-themes-select
-    "M-<f5>" #'modus-themes-load-random)
-
-  (if (prot-emacs-gnome-prefers-dark-p)
-      (modus-themes-load-random 'dark)
-    (modus-themes-load-random 'light)))
+  (standard-themes-take-over-modus-themes-mode 1))
 
 (provide 'prot-emacs-standard-themes)
 #+end_src
@@ -3940,42 +3864,22 @@ as soon as the given package/feature is loaded.
                   prot-modeline-misc-info))
 
   (when prot-emacs-load-theme-family
-    (cond
-     ((memq prot-emacs-load-theme-family '(modus ef standard))
-      (defun prot/modeline-set-faces ()
-        (modus-themes-with-colors
-         (custom-set-faces
-          `(prot-modeline-indicator-red ((,c :inherit bold :foreground ,red)))
-          `(prot-modeline-indicator-green ((,c :inherit bold :foreground ,green)))
-          `(prot-modeline-indicator-yellow ((,c :inherit bold :foreground ,yellow)))
-          `(prot-modeline-indicator-blue ((,c :inherit bold :foreground ,blue)))
-          `(prot-modeline-indicator-magenta ((,c :inherit bold :foreground ,magenta)))
-          `(prot-modeline-indicator-cyan ((,c :inherit bold :foreground ,cyan)))
-          `(prot-modeline-indicator-red-bg ((,c :inherit (bold prot-modeline-indicator-button) :background ,bg-red-intense :foreground ,fg-main)))
-          `(prot-modeline-indicator-green-bg ((,c :inherit (bold prot-modeline-indicator-button) :background ,bg-green-intense :foreground ,fg-main)))
-          `(prot-modeline-indicator-yellow-bg ((,c :inherit (bold prot-modeline-indicator-button) :background ,bg-yellow-intense :foreground ,fg-main)))
-          `(prot-modeline-indicator-blue-bg ((,c :inherit (bold prot-modeline-indicator-button) :background ,bg-blue-intense :foreground ,fg-main)))
-          `(prot-modeline-indicator-magenta-bg ((,c :inherit (bold prot-modeline-indicator-button) :background ,bg-magenta-intense :foreground ,fg-main)))
-          `(prot-modeline-indicator-cyan-bg ((,c :inherit (bold prot-modeline-indicator-button) :background ,bg-cyan-intense :foreground ,fg-main))))))
-      (add-hook 'modus-themes-after-load-theme-hook #'prot/modeline-set-faces))
-     ((eq prot-emacs-load-theme-family 'doric)
-      (defun prot/modeline-set-faces ()
-        (doric-themes-with-colors
-          (custom-set-faces
-           `(prot-modeline-indicator-red ((t :inherit bold :foreground ,fg-red)))
-           `(prot-modeline-indicator-green ((t :inherit bold :foreground ,fg-green)))
-           `(prot-modeline-indicator-yellow ((t :inherit bold :foreground ,fg-yellow)))
-           `(prot-modeline-indicator-blue ((t :inherit bold :foreground ,fg-blue)))
-           `(prot-modeline-indicator-magenta ((t :inherit bold :foreground ,fg-magenta)))
-           `(prot-modeline-indicator-cyan ((t :inherit bold :foreground ,fg-cyan)))
-           `(prot-modeline-indicator-red-bg ((t :inherit (bold prot-modeline-indicator-button) :background ,bg-red :foreground ,fg-main)))
-           `(prot-modeline-indicator-green-bg ((t :inherit (bold prot-modeline-indicator-button) :background ,bg-green :foreground ,fg-main)))
-           `(prot-modeline-indicator-yellow-bg ((t :inherit (bold prot-modeline-indicator-button) :background ,bg-yellow :foreground ,fg-main)))
-           `(prot-modeline-indicator-blue-bg ((t :inherit (bold prot-modeline-indicator-button) :background ,bg-blue :foreground ,fg-main)))
-           `(prot-modeline-indicator-magenta-bg ((t :inherit (bold prot-modeline-indicator-button) :background ,bg-magenta :foreground ,fg-main)))
-           `(prot-modeline-indicator-cyan-bg ((t :inherit (bold prot-modeline-indicator-button) :background ,bg-cyan :foreground ,fg-main))))))
-      (add-hook 'doric-themes-after-load-theme-hook #'prot/modeline-set-faces)))
-
+    (defun prot/modeline-set-faces ()
+      (modus-themes-with-colors
+        (custom-set-faces
+         `(prot-modeline-indicator-red ((,c :inherit bold :foreground ,red)))
+         `(prot-modeline-indicator-green ((,c :inherit bold :foreground ,green)))
+         `(prot-modeline-indicator-yellow ((,c :inherit bold :foreground ,yellow)))
+         `(prot-modeline-indicator-blue ((,c :inherit bold :foreground ,blue)))
+         `(prot-modeline-indicator-magenta ((,c :inherit bold :foreground ,magenta)))
+         `(prot-modeline-indicator-cyan ((,c :inherit bold :foreground ,cyan)))
+         `(prot-modeline-indicator-red-bg ((,c :inherit (bold prot-modeline-indicator-button) :background ,bg-red-intense :foreground ,fg-main)))
+         `(prot-modeline-indicator-green-bg ((,c :inherit (bold prot-modeline-indicator-button) :background ,bg-green-intense :foreground ,fg-main)))
+         `(prot-modeline-indicator-yellow-bg ((,c :inherit (bold prot-modeline-indicator-button) :background ,bg-yellow-intense :foreground ,fg-main)))
+         `(prot-modeline-indicator-blue-bg ((,c :inherit (bold prot-modeline-indicator-button) :background ,bg-blue-intense :foreground ,fg-main)))
+         `(prot-modeline-indicator-magenta-bg ((,c :inherit (bold prot-modeline-indicator-button) :background ,bg-magenta-intense :foreground ,fg-main)))
+         `(prot-modeline-indicator-cyan-bg ((,c :inherit (bold prot-modeline-indicator-button) :background ,bg-cyan-intense :foreground ,fg-main))))))
+    (add-hook 'modus-themes-after-load-theme-hook #'prot/modeline-set-faces)
     (prot/modeline-set-faces))
 
   (with-eval-after-load 'spacious-padding
@@ -7729,10 +7633,9 @@ They make more sense to me.
               (340. . ,magenta-cooler)
               (360. . ,fg-dim)))))
 
-  (when (memq prot-emacs-load-theme-family '(modus ef standard))
-    (with-eval-after-load 'vc-annotate
-      (prot/modus-vc-annotate)
-      (add-hook 'modus-themes-after-load-theme-hook #'prot/modus-vc-annotate))))
+  (with-eval-after-load 'vc-annotate
+    (prot/modus-vc-annotate)
+    (add-hook 'modus-themes-after-load-theme-hook #'prot/modus-vc-annotate)))
 #+end_src
 
 *** COMMENT The =prot-emacs-git.el= section about ~agitate~
@@ -12303,36 +12206,19 @@ are handled by =prot-modeline.el=:
 
   (when (and prot-emacs-load-theme-family
              (eq prot-icons-style 'alphabetic))
-    (cond
-     ((memq prot-emacs-load-theme-family '(modus ef standard))
-      (defun prot/icons-set-faces ()
-        (modus-themes-with-colors
-          (custom-set-faces
-           `(prot-icons-icon ((,c :inherit (bold fixed-pitch) :box (:line-width (1 . -1)) :inverse-video t)))
-           `(prot-icons-directory ((,c :inherit bold :foreground ,accent-0)))
-           `(prot-icons-gray ((,c :inherit bold :foreground ,fg-dim)))
-           `(prot-icons-red ((,c :inherit prot-icons-icon :foreground ,red)))
-           `(prot-icons-green ((,c :inherit prot-icons-icon :foreground ,green-warmer)))
-           `(prot-icons-yellow ((,c :inherit prot-icons-icon :foreground ,yellow)))
-           `(prot-icons-blue ((,c :inherit prot-icons-icon :foreground ,blue-cooler)))
-           `(prot-icons-magenta ((,c :inherit prot-icons-icon :foreground ,magenta-cooler)))
-           `(prot-icons-cyan ((,c :inherit prot-icons-icon :foreground ,cyan))))))
-      (add-hook 'modus-themes-after-load-theme-hook #'prot/icons-set-faces))
-     ((eq prot-emacs-load-theme-family 'doric)
-      (defun prot/icons-set-faces ()
-        (doric-themes-with-colors
-          (custom-set-faces
-           `(prot-icons-icon ((t :inherit (bold fixed-pitch) :box (:line-width (1 . -1)) :inverse-video t)))
-           `(prot-icons-directory ((t :inherit bold :foreground ,fg-accent)))
-           `(prot-icons-gray ((t :inherit bold :foreground ,fg-shadow-subtle)))
-           `(prot-icons-red ((t :inherit prot-icons-icon :foreground ,fg-red)))
-           `(prot-icons-green ((t :inherit prot-icons-icon :foreground ,fg-green)))
-           `(prot-icons-yellow ((t :inherit prot-icons-icon :foreground ,fg-yellow)))
-           `(prot-icons-blue ((t :inherit prot-icons-icon :foreground ,fg-blue)))
-           `(prot-icons-magenta ((t :inherit prot-icons-icon :foreground ,fg-magenta)))
-           `(prot-icons-cyan ((t :inherit prot-icons-icon :foreground ,fg-cyan))))))
-      (add-hook 'doric-themes-after-load-theme-hook #'prot/icons-set-faces)))
-
+    (defun prot/icons-set-faces ()
+      (modus-themes-with-colors
+        (custom-set-faces
+         `(prot-icons-icon ((,c :inherit (bold fixed-pitch) :box (:line-width (1 . -1)) :inverse-video t)))
+         `(prot-icons-directory ((,c :inherit bold :foreground ,accent-0)))
+         `(prot-icons-gray ((,c :inherit bold :foreground ,fg-dim)))
+         `(prot-icons-red ((,c :inherit prot-icons-icon :foreground ,red)))
+         `(prot-icons-green ((,c :inherit prot-icons-icon :foreground ,green-warmer)))
+         `(prot-icons-yellow ((,c :inherit prot-icons-icon :foreground ,yellow)))
+         `(prot-icons-blue ((,c :inherit prot-icons-icon :foreground ,blue-cooler)))
+         `(prot-icons-magenta ((,c :inherit prot-icons-icon :foreground ,magenta-cooler)))
+         `(prot-icons-cyan ((,c :inherit prot-icons-icon :foreground ,cyan))))))
+    (add-hook 'modus-themes-after-load-theme-hook #'prot/icons-set-faces)
     (prot/icons-set-faces)))
 
 (provide 'prot-emacs-icons)

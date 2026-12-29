@@ -1,9 +1,21 @@
 ;;; The Modus themes
+;; Remember to check the `prot-emacs-theme.el' which defines all the
+;; common parts of my theme setup.  All my theme packages are built on
+;; top of Modus.
 
 ;; The themes are highly customisable.  Read the manual:
 ;; <https://protesilaos.com/emacs/modus-themes>.
 (prot-emacs-configure
-  (prot-emacs-install modus-themes)
+  (prot-emacs-install modus-themes))
+
+;; NOTE: For testing purposes
+(prot-emacs-comment
+  (:eval nil)
+
+  (add-to-list 'load-path "~/Git/Projects/modus-themes/")
+
+  (require 'modus-themes)
+
   ;; Starting with version 5.0.0 of the `modus-themes', other packages
   ;; can be built on top to provide their own "Modus" derivatives.
   ;; For example, this is what I do with my `ef-themes' and
@@ -24,47 +36,6 @@
   ;; If you only care about the Modus themes, then (i) you do not need
   ;; to enable the `modus-themes-include-derivatives-mode' and (ii) do
   ;; not install and activate those other theme packages.
-  (modus-themes-include-derivatives-mode 1)
-
-  (prot-emacs-keybind global-map
-    "<f5>" #'modus-themes-rotate
-    "C-<f5>" #'modus-themes-select
-    "M-<f5>" #'modus-themes-load-random)
-
-  (setq modus-themes-mixed-fonts t
-        modus-themes-variable-pitch-ui t
-        modus-themes-italic-constructs t
-        modus-themes-bold-constructs t
-        modus-themes-completions '((t . (bold)))
-        modus-themes-prompts '(bold)
-        modus-themes-headings
-        '((agenda-structure . (variable-pitch light 2.2))
-          (agenda-date . (variable-pitch regular 1.3))
-          (t . (regular 1.15))))
-
-  (setq modus-themes-common-palette-overrides nil)
-
-  (if (prot-emacs-gnome-prefers-dark-p)
-      (modus-themes-load-random 'dark)
-    (modus-themes-load-random 'light)))
-
-;; NOTE: For testing purposes
-(prot-emacs-comment
-  (:eval nil)
-
-  (add-to-list 'load-path "~/Git/Projects/modus-themes/")
-
-  (require 'modus-themes)
-
-  (modus-themes-include-derivatives-mode 1)
-
-  (prot-emacs-keybind global-map
-    "<f5>" #'modus-themes-rotate
-    "C-<f5>" #'modus-themes-select
-    "M-<f5>" #'modus-themes-load-random)
-
-  (if (prot-emacs-gnome-prefers-dark-p)
-      (modus-themes-load-random 'dark)
-    (modus-themes-load-random 'light)))
+  (modus-themes-include-derivatives-mode 1))
 
 (provide 'prot-emacs-modus-themes)
