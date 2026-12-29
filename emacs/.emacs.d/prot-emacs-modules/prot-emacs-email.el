@@ -38,7 +38,11 @@
   (setq message-kill-buffer-on-exit t)
   ;; (add-to-list 'mm-body-charset-encoding-alist '(utf-8 . base64))
   (setq message-forward-as-mime t)
-  (setq message-wide-reply-confirm-recipients nil))
+  (setq message-wide-reply-confirm-recipients nil)
+
+  ;; too close to C-c C-e and not useful
+  (with-eval-after-load 'message
+    (define-key message-mode-map (kbd "C-c C-d") nil)))
 
 ;;;; Add attachments from Dired (`gnus-dired' does not require `gnus')
 (prot-emacs-configure
