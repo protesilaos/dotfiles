@@ -56,3 +56,6 @@ notmuch tag +coach -- date:2023-01-20..now subject:/[Tt]utor\|[Cc]oach\|[Ll]esso
 # Another "mostly okay" but not 100% correct way of identifying my
 # package-related messages.
 notmuch tag +package -- "(to:protesilaos/*noreply.github.com or to:*incoming.gitlab.com) not tag:archived not tag:list"
+
+# And this is for ChatPROT AI: https://protesilaos.com/codelog/2026-12-26-chatprot-ai-introduction/
+notmuch tag +chatprot -- to:chatprot@protesilaos.com
