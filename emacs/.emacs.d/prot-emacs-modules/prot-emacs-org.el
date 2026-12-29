@@ -165,8 +165,7 @@
   (setq org-refile-use-cache t)
   (setq org-reverse-note-order nil)
 
-  (setq org-todo-keywords
-        '((sequence "TODO(t)" "MAYBE(m)" "|" "CANCELLED(c@)" "DONE(d!)")))
+  (setq org-todo-keywords '((sequence "TODO(t)" "MAYBE(m)" "|" "CANCELLED(c@)" "DONE(d!)")))
 
   (defface prot/org-todo-alternative
     '((t :inherit (italic org-todo)))
