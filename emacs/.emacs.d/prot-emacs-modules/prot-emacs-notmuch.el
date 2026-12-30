@@ -218,7 +218,8 @@ that and instead tries to complete against dictionary entries."
     (add-to-list 'notmuch-tag-formats '("encrypted" (concat tag "🔒")))
     (add-to-list 'notmuch-tag-formats '("attachment" (concat tag "📎")))
     (add-to-list 'notmuch-tag-formats '("coach" (concat tag "🏆")))
-    (add-to-list 'notmuch-tag-formats '("package" (concat tag "🗂️")))))
+    (add-to-list 'notmuch-tag-formats '("package" (concat tag "🗂️")))
+    (add-to-list 'notmuch-tag-formats '("chatprot" (concat tag "🔮")))))
 
 ;;; Glue code for notmuch and org-link (ol-notmuch.el)
 (prot-emacs-configure

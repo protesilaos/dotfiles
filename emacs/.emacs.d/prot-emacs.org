@@ -10883,7 +10883,8 @@ those that are for the base Notmuch package ([[#h:6148eea6-7859-4b53-95ce-7e198f
     (add-to-list 'notmuch-tag-formats '("encrypted" (concat tag "🔒")))
     (add-to-list 'notmuch-tag-formats '("attachment" (concat tag "📎")))
     (add-to-list 'notmuch-tag-formats '("coach" (concat tag "🏆")))
-    (add-to-list 'notmuch-tag-formats '("package" (concat tag "🗂️")))))
+    (add-to-list 'notmuch-tag-formats '("package" (concat tag "🗂️")))
+    (add-to-list 'notmuch-tag-formats '("chatprot" (concat tag "🔮")))))
 #+end_src
 
 ***** The =prot-emacs-notmuch.el= glue code for ~org-capture~ (=ol-notmuch.el=)
