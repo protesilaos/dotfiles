@@ -191,11 +191,13 @@ that and instead tries to complete against dictionary entries."
     (require 'prot-notmuch)
 
     (prot-emacs-keybind notmuch-search-mode-map
+      "F" #'prot-notmuch-search-flag-thread
       "D" #'prot-notmuch-search-delete-thread
       "S" #'prot-notmuch-search-spam-thread
       "g" #'prot-notmuch-refresh-buffer)
 
     (prot-emacs-keybind notmuch-show-mode-map
+      "F" #'prot-notmuch-show-flag-message
       "D" #'prot-notmuch-show-delete-message
       "S" #'prot-notmuch-show-spam-message)
 
