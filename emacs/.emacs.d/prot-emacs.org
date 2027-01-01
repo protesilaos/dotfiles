@@ -2069,11 +2069,11 @@ I also take care to make it work with my customised mode line
     (define-key global-map (kbd "<f8>") #'spacious-padding-mode)
 
     (setq spacious-padding-widths
-          `( :internal-border-width 15
+          `( :internal-border-width 45
              :header-line-width 4
              :mode-line-width 6
              :tab-width 4
-             :right-divider-width 15
+             :right-divider-width 45
              :scroll-bar-width ,(if prot-pgtk-p 12 6)
              :left-fringe-width 8
              :right-fringe-width 20))
@@ -12259,7 +12259,7 @@ not test it as much and do not try to make it work for all cases.
 #+begin_src emacs-lisp :tangle "prot-lisp/prot-abbrev.el" :mkdirp yes
 ;;; prot-abbrev.el --- Functions for use with abbrev-mode -*- lexical-binding: t -*-
 
-;; Copyright (C) 2025-2026  Protesilaos
+;; Copyright (C) 2025-2027  Protesilaos
 
 ;; Author: Protesilaos <info@protesilaos.com>
 ;; URL: https://protesilaos.com/emacs/dotemacs
@@ -12375,7 +12375,7 @@ Use completion among previous entries, retrieving their data from
 #+begin_src emacs-lisp :tangle "prot-lisp/prot-comment.el" :mkdirp yes
 ;;; prot-comment.el --- Extensions newcomment.el for my dotemacs -*- lexical-binding: t -*-
 
-;; Copyright (C) 2021-2026  Protesilaos
+;; Copyright (C) 2021-2027  Protesilaos
 
 ;; Author: Protesilaos <info@protesilaos.com>
 ;; URL: https://protesilaos.com/emacs/dotemacs
@@ -12532,7 +12532,7 @@ an alternative date format, as specified by
 #+begin_src emacs-lisp :tangle "prot-lisp/prot-common.el" :mkdirp yes
 ;;; prot-common.el --- Common functions for my dotemacs -*- lexical-binding: t -*-
 
-;; Copyright (C) 2020-2026  Protesilaos
+;; Copyright (C) 2020-2027  Protesilaos
 
 ;; Author: Protesilaos <info@protesilaos.com>
 ;; URL: https://protesilaos.com/emacs/dotemacs
@@ -13019,7 +13019,7 @@ belong to the given subset of CONSEQUENCES.
 #+begin_src emacs-lisp :tangle "prot-lisp/prot-dired.el" :mkdirp yes
 ;;; prot-dired.el --- Extensions to dired.el for my dotemacs -*- lexical-binding: t -*-
 
-;; Copyright (C) 2020-2026  Protesilaos
+;; Copyright (C) 2020-2027  Protesilaos
 
 ;; Author: Protesilaos <info@protesilaos.com>
 ;; URL: https://protesilaos.com/emacs/dotemacs
@@ -13354,7 +13354,7 @@ Add this to `dired-mode-hook'."
 #+begin_src emacs-lisp :tangle "prot-lisp/prot-ediff.el" :mkdirp yes
 ;;; prot-ediff.el --- Ediff extensions for my dotemacs -*- lexical-binding: t -*-
 
-;; Copyright (C) 2025-2026  Protesilaos
+;; Copyright (C) 2025-2027  Protesilaos
 
 ;; Author: Protesilaos <info@protesilaos.com>
 ;; URL: https://protesilaos.com/emacs/dotemacs
@@ -13438,7 +13438,7 @@ Also see `prot-ediff-store-layout'."
 #+begin_src emacs-lisp :tangle "prot-lisp/prot-elisp.el" :mkdirp yes
 ;;; prot-elisp.el --- Emacs Lisp extras for my dotemacs -*- lexical-binding: t -*-
 
-;; Copyright (C) 2025-2026  Protesilaos
+;; Copyright (C) 2025-2027  Protesilaos
 
 ;; Author: Protesilaos <info@protesilaos.com>
 ;; URL: https://protesilaos.com/emacs/dotemacs
@@ -13540,7 +13540,7 @@ Now use `display-buffer-alist' like the Lisp gods intended."
 #+begin_src emacs-lisp :tangle "prot-lisp/prot-icons.el" :mkdirp yes
 ;;; prot-icons.el --- Get characters, icons, and symbols for things -*- lexical-binding: t -*-
 
-;; Copyright (C) 2025-2026  Protesilaos
+;; Copyright (C) 2025-2027  Protesilaos
 
 ;; Author: Protesilaos <info@protesilaos.com>
 ;; Maintainer: Protesilaos <info@protesilaos.com>
@@ -13931,7 +13931,7 @@ More specifically, return the value of `prot-icons-alphabetic' or
 #+begin_src emacs-lisp :tangle "prot-lisp/prot-eww.el" :mkdirp yes
 ;;; prot-eww.el --- Extensions for EWW -*- lexical-binding: t -*-
 
-;; Copyright (C) 2021-2026  Protesilaos
+;; Copyright (C) 2021-2027  Protesilaos
 
 ;; Author: Protesilaos <info@protesilaos.com>
 ;; Maintainer: Protesilaos <info@protesilaos.com>
@@ -14077,7 +14077,7 @@ buffer instead of the current one."
 #+begin_src emacs-lisp :tangle "prot-lisp/prot-minibuffer.el" :mkdirp yes
 ;;; prot-minibuffer.el --- Extensions for the minibuffer and completions -*- lexical-binding: t -*-
 
-;; Copyright (C) 2025-2026  Protesilaos
+;; Copyright (C) 2025-2027  Protesilaos
 
 ;; Author: Protesilaos <info@protesilaos.com>
 ;; Maintainer: Protesilaos <info@protesilaos.com>
@@ -14499,7 +14499,7 @@ property, such that it can be found by `prot-minibuffer-completions-close-help'.
 #+begin_src emacs-lisp :tangle "prot-lisp/prot-modeline.el" :mkdirp yes
 ;;; prot-modeline.el --- Code for my custom mode line -*- lexical-binding: t -*-
 
-;; Copyright (C) 2023-2026  Protesilaos
+;; Copyright (C) 2023-2027  Protesilaos
 
 ;; Author: Protesilaos <info@protesilaos.com>
 ;; URL: https://protesilaos.com/emacs/dotemacs
@@ -15136,7 +15136,7 @@ Specific to the current window's mode line.")
 #+begin_src emacs-lisp :tangle "prot-lisp/prot-notmuch.el" :mkdirp yes
 ;;; prot-notmuch.el --- Tweaks for my notmuch.el configurations -*- lexical-binding: t -*-
 
-;; Copyright (C) 2021-2026  Protesilaos
+;; Copyright (C) 2021-2027  Protesilaos
 
 ;; Author: Protesilaos <info@protesilaos.com>
 ;; URL: https://protesilaos.com/emacs/dotemacs
@@ -15315,7 +15315,7 @@ next invocation of 'notmuch new'."
 #+begin_src emacs-lisp :tangle "prot-lisp/prot-orderless.el" :mkdirp yes
 ;;; prot-orderless.el --- Extensions for Orderless -*- lexical-binding: t -*-
 
-;; Copyright (C) 2020-2026  Protesilaos
+;; Copyright (C) 2020-2027  Protesilaos
 
 ;; Author: Protesilaos <info@protesilaos.com>
 ;; URL: https://protesilaos.com/emacs/dotemacs
@@ -15378,7 +15378,7 @@ next invocation of 'notmuch new'."
 #+begin_src emacs-lisp :tangle "prot-lisp/prot-org.el" :mkdirp yes
 ;;; prot-org.el --- Tweaks for my org-mode configurations -*- lexical-binding: t -*-
 
-;; Copyright (C) 2021-2026  Protesilaos
+;; Copyright (C) 2021-2027  Protesilaos
 
 ;; Author: Protesilaos <info@protesilaos.com>
 ;; URL: https://protesilaos.com/emacs/dotemacs
@@ -16197,7 +16197,7 @@ QUERY matches `prot-org-meetings-link-regexp'."
 #+begin_src emacs-lisp :tangle "prot-lisp/prot-pair.el" :mkdirp yes
 ;;; prot-pair.el --- Insert character pair around symbol or region -*- lexical-binding: t -*-
 
-;; Copyright (C) 2023-2026  Protesilaos
+;; Copyright (C) 2023-2027  Protesilaos
 
 ;; Author: Protesilaos <info@protesilaos.com>
 ;; URL: https://protesilaos.com/emacs/dotemacs
@@ -16383,7 +16383,7 @@ controlled by `delete-pair-blink-delay'."
 #+begin_src emacs-lisp :tangle "prot-lisp/prot-prefix.el" :mkdirp yes
 ;;; prot-prefix.el --- Prefix keymap for my dotemacs -*- lexical-binding: t -*-
 
-;; Copyright (C) 2023-2026  Protesilaos
+;; Copyright (C) 2023-2027  Protesilaos
 
 ;; Author: Protesilaos <info@protesilaos.com>
 ;; URL: https://protesilaos.com/emacs/dotemacs
@@ -16746,7 +16746,7 @@ controlled by `delete-pair-blink-delay'."
 #+begin_src emacs-lisp :tangle "prot-lisp/prot-project.el" :mkdirp yes
 ;;; prot-project.el --- Extensions for project.el -*- lexical-binding: t -*-
 
-;; Copyright (C) 2025-2026  Protesilaos
+;; Copyright (C) 2025-2027  Protesilaos
 
 ;; Author: Protesilaos <info@protesilaos.com>
 ;; URL: https://protesilaos.com/emacs/dotemacs
@@ -16931,7 +16931,7 @@ is a string."
 #+begin_src emacs-lisp :tangle "prot-lisp/prot-register.el" :mkdirp yes
 ;;; prot-register.el --- Extensions for project.el -*- lexical-binding: t -*-
 
-;; Copyright (C) 2025-2026  Protesilaos
+;; Copyright (C) 2025-2027  Protesilaos
 
 ;; Author: Protesilaos <info@protesilaos.com>
 ;; URL: https://protesilaos.com/emacs/dotemacs
@@ -17094,7 +17094,7 @@ Also see `prot-register-use-dwim'."
 #+begin_src emacs-lisp :tangle "prot-lisp/prot-scratch.el" :mkdirp yes
 ;;; prot-scratch.el --- Scratch buffers for editable major mode of choice -*- lexical-binding: t -*-
 
-;; Copyright (C) 2023-2026  Protesilaos
+;; Copyright (C) 2023-2027  Protesilaos
 
 ;; Author: Protesilaos <info@protesilaos.com>
 ;; URL: https://protesilaos.com/emacs/dotemacs
@@ -17226,7 +17226,7 @@ for the given MAJOR-MODE, any text is appended to it."
 #+begin_src emacs-lisp :tangle "prot-lisp/prot-search.el" :mkdirp yes
 ;;; prot-search.el --- Extensions to isearch, replace, grep for my dotemacs -*- lexical-binding: t -*-
 
-;; Copyright (C) 2020-2026  Protesilaos
+;; Copyright (C) 2020-2027  Protesilaos
 
 ;; Author: Protesilaos <info@protesilaos.com>
 ;; URL: https://protesilaos.com/emacs/dotemacs
@@ -17759,7 +17759,7 @@ program."
 #+begin_src emacs-lisp :tangle "prot-lisp/prot-shell.el" :mkdirp yes
 ;;; prot-shell.el --- M-x shell extensions for my dotemacs -*- lexical-binding: t -*-
 
-;; Copyright (C) 2023-2026  Protesilaos
+;; Copyright (C) 2023-2027  Protesilaos
 
 ;; Author: Protesilaos <info@protesilaos.com>
 ;; URL: https://protesilaos.com/emacs/dotemacs
@@ -18108,7 +18108,7 @@ Add a bookmark handler for shell buffer and activate the
 #+begin_src emacs-lisp :tangle "prot-lisp/prot-simple.el" :mkdirp yes
 ;;; prot-simple.el --- Common commands for my dotemacs -*- lexical-binding: t -*-
 
-;; Copyright (C) 2020-2026  Protesilaos
+;; Copyright (C) 2020-2027  Protesilaos
 
 ;; Author: Protesilaos <info@protesilaos.com>
 ;; URL: https://protesilaos.com/emacs/dotemacs
@@ -19297,7 +19297,7 @@ major mode.")
 #+begin_src emacs-lisp :tangle "prot-lisp/prot-spell.el" :mkdirp yes
 ;;; prot-spell.el --- Spelling-related extensions for my dotemacs -*- lexical-binding: t -*-
 
-;; Copyright (C) 2021-2026  Protesilaos
+;; Copyright (C) 2021-2027  Protesilaos
 
 ;; Author: Protesilaos <info@protesilaos.com>
 ;; URL: https://protesilaos.com/emacs/dotemacs
@@ -19442,7 +19442,7 @@ function.  Then you can control the buffer's specifics via
 #+begin_src emacs-lisp :tangle "prot-lisp/prot-streaming.el" :mkdirp yes
 ;;; prot-streaming.el --- Tweaks for when I do videos or share my screen -*- lexical-binding: t -*-
 
-;; Copyright (C) 2026  Protesilaos
+;; Copyright (C) 2026-2027  Protesilaos
 
 ;; Author: Protesilaos <info@protesilaos.com>
 ;; URL: https://protesilaos.com/emacs/dotemacs
@@ -19530,7 +19530,7 @@ ADD-OR-REMOVE is the keyword `:add' or `:remove', which correspond to
 #+begin_src emacs-lisp :tangle "prot-lisp/prot-text.el" :mkdirp yes
 ;;; prot-text.el --- Custom text-mode extras -*- lexical-binding: t -*-
 
-;; Copyright (C) 2023-2026  Protesilaos
+;; Copyright (C) 2023-2027  Protesilaos
 
 ;; Author: Protesilaos <info@protesilaos.com>
 ;; URL: https://protesilaos.com/emacs/dotemacs
@@ -19615,7 +19615,7 @@ Report an error if the region is not active."
 #+begin_src emacs-lisp :tangle "prot-lisp/prot-vertico.el" :mkdirp yes
 ;;; prot-vertico.el --- Custom Vertico extras -*- lexical-binding: t -*-
 
-;; Copyright (C) 2023-2026  Protesilaos
+;; Copyright (C) 2023-2027  Protesilaos
 
 ;; Author: Protesilaos <info@protesilaos.com>
 ;; URL: https://protesilaos.com/emacs/dotemacs
@@ -19747,7 +19747,7 @@ Else do `vertico-exit'."
 #+begin_src emacs-lisp :tangle "prot-lisp/prot-window.el" :mkdirp yes
 ;;; prot-window.el --- Display-buffer and window-related extensions for my dotemacs -*- lexical-binding: t -*-
 
-;; Copyright (C) 2023-2026  Protesilaos
+;; Copyright (C) 2023-2027  Protesilaos
 
 ;; Author: Protesilaos <info@protesilaos.com>
 ;; URL: https://protesilaos.com/emacs/dotemacs
@@ -20023,7 +20023,7 @@ Also see `prot-window-delete-popup-frame'." command)
 #+begin_src emacs-lisp :tangle "prot-lisp/prot-vc.el" :mkdirp yes
 ;;; prot-vc.el --- Extensions for VC -*- lexical-binding: t -*-
 
-;; Copyright (C) 2026  Protesilaos
+;; Copyright (C) 2026-2027  Protesilaos
 
 ;; Author: Protesilaos <info@protesilaos.com>
 ;; URL: https://protesilaos.com/emacs/dotemacs

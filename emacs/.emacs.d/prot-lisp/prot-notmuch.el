@@ -1,6 +1,6 @@
 ;;; prot-notmuch.el --- Tweaks for my notmuch.el configurations -*- lexical-binding: t -*-
 
-;; Copyright (C) 2021-2026  Protesilaos
+;; Copyright (C) 2021-2027  Protesilaos
 
 ;; Author: Protesilaos <info@protesilaos.com>
 ;; URL: https://protesilaos.com/emacs/dotemacs

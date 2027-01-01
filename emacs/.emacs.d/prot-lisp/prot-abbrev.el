@@ -1,6 +1,6 @@
 ;;; prot-abbrev.el --- Functions for use with abbrev-mode -*- lexical-binding: t -*-
 
-;; Copyright (C) 2025-2026  Protesilaos
+;; Copyright (C) 2025-2027  Protesilaos
 
 ;; Author: Protesilaos <info@protesilaos.com>
 ;; URL: https://protesilaos.com/emacs/dotemacs

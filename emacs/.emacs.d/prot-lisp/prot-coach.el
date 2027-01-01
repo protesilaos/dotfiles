@@ -1,6 +1,6 @@
 ;;; prot-coach.el --- Code for my personal coaching sessions -*- lexical-binding: t -*-
 
-;; Copyright (C) 2023-2026  Protesilaos
+;; Copyright (C) 2023-2027  Protesilaos
 
 ;; Author: Protesilaos <info@protesilaos.com>
 ;; URL: https://protesilaos.com/emacs/dotemacs

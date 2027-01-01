@@ -1,6 +1,6 @@
 ;;; prot-simple.el --- Common commands for my dotemacs -*- lexical-binding: t -*-
 
-;; Copyright (C) 2020-2026  Protesilaos
+;; Copyright (C) 2020-2027  Protesilaos
 
 ;; Author: Protesilaos <info@protesilaos.com>
 ;; URL: https://protesilaos.com/emacs/dotemacs
