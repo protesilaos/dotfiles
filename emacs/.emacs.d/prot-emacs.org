@@ -4599,6 +4599,7 @@ templates to have a real need for it---but it works).
     "asciidoc"       "AsciiDoc"
     "auctex"         "AUCTeX"
     "cafe"           "café"
+    "frappe"         "frappé"
     "cliche"         "cliché"
     "clojurescript"  "ClojureScript"
     "emacsconf"      "EmacsConf"

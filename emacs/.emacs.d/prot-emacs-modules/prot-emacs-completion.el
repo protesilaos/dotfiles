@@ -204,6 +204,7 @@
     "asciidoc"       "AsciiDoc"
     "auctex"         "AUCTeX"
     "cafe"           "café"
+    "frappe"         "frappé"
     "cliche"         "cliché"
     "clojurescript"  "ClojureScript"
     "emacsconf"      "EmacsConf"
