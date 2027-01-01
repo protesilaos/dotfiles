@@ -86,11 +86,11 @@
     (define-key global-map (kbd "<f8>") #'spacious-padding-mode)
 
     (setq spacious-padding-widths
-          `( :internal-border-width 15
+          `( :internal-border-width 45
              :header-line-width 4
              :mode-line-width 6
              :tab-width 4
-             :right-divider-width 15
+             :right-divider-width 45
              :scroll-bar-width ,(if prot-pgtk-p 12 6)
              :left-fringe-width 8
              :right-fringe-width 20))
