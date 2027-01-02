@@ -81,8 +81,6 @@
   (prot-emacs-configure
     (prot-emacs-install spacious-padding)
 
-    (spacious-padding-mode 1)
-
     (define-key global-map (kbd "<f8>") #'spacious-padding-mode)
 
     (setq spacious-padding-widths
@@ -107,7 +105,9 @@
              :header-line-inactive spacious-padding-line-inactive))
 
     (when (< emacs-major-version 29)
-      (setq x-underline-at-descent-line (when spacious-padding-subtle-frame-lines t)))))
+      (setq x-underline-at-descent-line (when spacious-padding-subtle-frame-lines t)))
+
+    (spacious-padding-mode 1)))
 
 ;;; Cursor appearance (cursory)
 ;; Read the manual: <https://protesilaos.com/emacs/cursory>.
